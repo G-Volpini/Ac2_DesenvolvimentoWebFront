@@ -16,10 +16,8 @@ export class CadastrarTarefaComponent {
 
   constructor(private service: TarefaService) {}
 
-  cadastrar() {
-    if (!this.titulo.trim()) return;
-    this.service.adicionar(this.titulo, this.descricao);
-    this.titulo = '';
-    this.descricao = '';
+  cadastrar(titulo: string, descricao: string) {
+    if (!titulo.trim()) return;
+    this.service.adicionar(titulo, descricao);
   }
 }

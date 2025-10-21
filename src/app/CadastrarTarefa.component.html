@@ -67,15 +67,15 @@
 
 <section>
   <h2>Cadastrar Tarefa</h2>
-  <form (ngSubmit)="cadastrar()">
+  <form>
     <div>
       <label>Título</label>
-      <input [(ngModel)]="titulo" name="titulo" />
+      <input #titulo />
     </div>
     <div>
       <label>Descrição</label>
-      <input [(ngModel)]="descricao" name="descricao" />
+      <input #descricao />
     </div>
-    <button type="button" (click)="cadastrar()">Cadastrar</button>
+    <button type="button" (click)="cadastrar(titulo.value, descricao.value); titulo.value=''; descricao.value=''">Cadastrar</button>
   </form>
 </section>
